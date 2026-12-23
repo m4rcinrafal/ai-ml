@@ -20,11 +20,13 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="dataset.cpp" />
+    <ClCompile Include="linkedlist.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="neuron.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="dataset.h" />
+    <ClInclude Include="linkedlist.h" />
     <ClInclude Include="neuron.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
