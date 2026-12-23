@@ -1,4 +1,5 @@
 #include "dataset.h"
+
 #include <iostream>
 #include <fstream>
 #include <string>
@@ -9,49 +10,60 @@
 //	Metoda zwracajaca prawda/falsz, odczytujaca plik i zapisujaca dane do macierzy
 bool odczytpliku::odczyt() {
 	std::ifstream plikcsv("titanic_train.csv");
-	if (plikcsv.is_open()) {
-		std::string linia;
-		int i = 0;
 
-		//	Petla pobierajaca wiersz pliku csv
-		while (std::getline(plikcsv, linia)) {
+	//	Jezeli plik csv nie zostal prawidlowo otwarty funkcja zwraca falsz i konczy dzialanie
+	if (!plikcsv.is_open()) return false;
 
-			std::stringstream ss(linia);	//	zmienna "linia" zostaje skopiowana do ss
-			std::string bufor;
-			std::vector<std::string> wiersz;
+	std::string linia;
 
-			//	Warunek odpowiedzialny za pomijanie wiersza naglowkowego pliku csv
-			if (i != 0) {
-				//	Petla oddzielajaca slowa od przecinkow, usuwajaca " i zapisujaca pojedyncze slowa do bufora
-				while (std::getline(ss, bufor,',')) {
+	std::getline(plikcsv, linia);	//	Pobranie pierwszego wiersza pliku csv w celu pominiêcia go
 
-					//	TRZEBA POPRAWIC USUWANIE PRZECINKOW
-					//	IMIE I NAZWISKO POWINNO BYC ODDZIELONE PRZECINKIEM,
-					//	RESZTA SEPARATOROW DO USUNIECIA
-					/*int l_cudzyslowow = std::count(bufor.begin(), bufor.end(), '"');
-					if (l_cudzyslowow % 2 == 0) {
-					}*/
+	//	Petla pobiera wiersze pliku csv. Nadpisuje  je do zmiennej "linia" pomijajac naglowek.
+	while (std::getline(plikcsv, linia)) {
+		std::stringstream ss(linia);	//	zmienna "linia" zostaje skopiowana do ss
+		std::string bufor;
+		std::string imienazwisko;
+		std::vector<std::string> wiersz;
+		int j = 0;
 
-					bufor.erase(std::remove(bufor.begin(), bufor.end(), '"'), bufor.end());
-					wiersz.push_back(bufor);
-				}
-
-				//	Zapis pojedynczych slow bufora do jednego wiersza wektora
-				macierzt.push_back(wiersz);
+		//	Petla oddzielajaca slowa od ',' usuwajaca '"' i zapisujaca pojedyncze slowa do bufora
+		while (std::getline(ss, bufor, ',')) {
+			//	Dzieki .find funkcji warunek wykonuje sie jeden raz niezaleznie od liczby '"'
+			if (bufor.find('"') != std::string::npos) {
+				bufor.erase(std::remove(bufor.begin(), bufor.end(), '"'), bufor.end());
+				imienazwisko += bufor;
+				j++;
 			}
-			i++;
+
+			//	Warunek dodajacy przecinek po nazwisku
+			if (j == 1) imienazwisko += ",";
+
+			//	Warunek zapisujacy imie i nazwisko do jednej komorki macierzy
+			if (j == 2) {
+				wiersz.push_back(imienazwisko);
+				imienazwisko.clear();
+				j = 0;
+			}
+			//	Warunek dzieki ktoremu imie nie zostaje zapisane dwa razy
+			else if (j != 1) wiersz.push_back(bufor);
 		}
 
-		//	kontrolne wyswietlenie macierzy
-		for (int i = 0; i < macierzt.size();i++) {
-			for (int j = 0; j < macierzt[i].size();j++) {
-				std::cout << macierzt[i][j];
-			}
-			std::cout << "\n";
-		}
-
-		plikcsv.close();
-		return true;
+		//	Warunek dodajacy pusta komorke w przypadku braku danych w Embarked
+		if (wiersz.size() == 11) wiersz.push_back("");
+		
+		//	Zapis pojedynczych slow bufora do jednego wiersza wektora
+		macierzt.push_back(wiersz);
 	}
-	else return false;
+
+	//	kontrolne wyswietlenie macierzy
+	for (int i = 0; i < macierzt.size();i++) {
+		for (int j = 0; j < macierzt[i].size();j++) {
+			std::cout << macierzt[i][j];
+		}
+
+		std::cout << " ||ilosc komorek macierzy: " << macierzt[i].size() << "   " << i + 2 << "\n";
+	}
+
+	plikcsv.close();
+	return true;
 }

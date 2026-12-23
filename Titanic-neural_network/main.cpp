@@ -1,5 +1,6 @@
 #include "neuron.h"
 #include "dataset.h" //	tymczasowe do wyswietlenia zawartosci macierzy
+
 #include <iostream>
 #include <vector>
 
@@ -9,8 +10,10 @@ int main() {
 
 	//	obiekt klasy neuron
 	Neuron n1;
+
 	//	wywolanie metody z argumentem
 	double wynik = n1.oblicz(wejscia);
+
 	//	wypisanie wyniku 
 	std::cout << "Wynik: " << wynik << std::endl;
 
@@ -20,5 +23,4 @@ int main() {
 	// ------------------------
 
 	return 0;
-
 };
