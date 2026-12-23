@@ -9,7 +9,7 @@
 
 //	Metoda zwracajaca prawda/falsz, odczytujaca plik i zapisujaca dane do macierzy
 bool odczytpliku::odczyt() {
-	std::ifstream plikcsv("titanic_train.csv");
+	std::ifstream plikcsv("train.csv");
 
 	//	Jezeli plik csv nie zostal prawidlowo otwarty funkcja zwraca falsz i konczy dzialanie
 	if (!plikcsv.is_open()) return false;
